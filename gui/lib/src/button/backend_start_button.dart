@@ -76,7 +76,7 @@ class _BackendButtonState extends State<BackendButton> {
 
 
   String get _buttonText {
-    if(_backendController.type.value == AuthBackendType.local && _backendController.port.text.trim() == kDefaultBackendPort.toString()){
+    if(_backendController.type.value == AuthBackendType.local){
       return translations.checkServer;
     }
 
