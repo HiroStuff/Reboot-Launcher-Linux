@@ -29,7 +29,7 @@ Stream<AuthBackendResult> startAuthBackend({
   try {
     host = host.trim();
     port = port.trim();
-    if(type != AuthBackendType.local || port != kDefaultBackendPort.toString()) {
+    if(type != AuthBackendType.local) {
       yield AuthBackendResult(AuthBackendResultType.starting);
     }
 
@@ -49,7 +49,7 @@ Stream<AuthBackendResult> startAuthBackend({
       return;
     }
 
-    if ((type != AuthBackendType.local || port != kDefaultBackendPort.toString()) && !(await isAuthBackendPortFree())) {
+    if (type != AuthBackendType.local && !(await isAuthBackendPortFree())) {
       yield AuthBackendResult(AuthBackendResultType.startFreeingPort);
       final result = await freeAuthBackendPort();
       if(!result) {
@@ -77,18 +77,14 @@ Stream<AuthBackendResult> startAuthBackend({
         yield AuthBackendResult(AuthBackendResultType.startedImplementation, implementation: AuthBackendImplementation(server: server));
         break;
       case AuthBackendType.local:
-        if(portNumber != kDefaultBackendPort) {
-          yield AuthBackendResult(AuthBackendResultType.startPingingLocal);
-          final uriResult = await _ping(kDefaultBackendHost, portNumber);
-          if(uriResult == null) {
-            yield AuthBackendResult(AuthBackendResultType.startPingError);
-            return;
-          }
-
-          server = await _startRemote(Uri.parse("http://$kDefaultBackendHost:$port"));
-          yield AuthBackendResult(AuthBackendResultType.startedImplementation, implementation: AuthBackendImplementation(server: server));
+        yield AuthBackendResult(AuthBackendResultType.startPingingLocal);
+        final localPingResult = await _ping(kDefaultBackendHost, portNumber);
+        if(localPingResult == null) {
+          yield AuthBackendResult(AuthBackendResultType.startPingError);
+          return;
         }
-        break;
+        yield AuthBackendResult(AuthBackendResultType.startSuccess);
+        return;
     }
 
     yield AuthBackendResult(AuthBackendResultType.startPingingLocal);
