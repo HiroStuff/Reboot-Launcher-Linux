@@ -498,20 +498,6 @@ class _LaunchButtonState extends State<LaunchButton> {
       }
       _backendController.gameServerAddress.text = kDefaultGameServerHost;
 
-      final accessible = await _checkPublicGameServer(gameServerPort);
-      if (!accessible) {
-        showRebootInfoBar(
-          translations.gameServerStartLocalWarning,
-          severity: InfoBarSeverity.warning,
-          duration: infoBarLongDuration,
-          action: Button(
-            onPressed: () => launchUrlString("https://github.com/Auties00/reboot_launcher/blob/master/documentation/$currentLocale/PortForwarding.md"),
-            child: Text(translations.checkGameServerFixAction),
-          ),
-        );
-        return;
-      }
-
       final serverBrowserEntry = await _hostingController.createServerBrowserEntry();
       await _serverBrowserController.addServer(serverBrowserEntry);
       showRebootInfoBar(
