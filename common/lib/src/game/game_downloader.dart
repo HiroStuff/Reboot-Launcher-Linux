@@ -19,6 +19,11 @@ const String kRebootBelowS20DownloadUrl =
 const String kRebootAboveS20DownloadUrl =
     "https://nightly.link/Milxnor/Project-Reboot-3.0/workflows/msbuild/master/RebootS20.zip";
 
+const String _kRebootBelowS20FallbackDownloadUrl =
+    "https://nightly.link/Milxnor/Project-Reboot-3.0/workflows/msbuild/master/Reboot.zip";
+const String _kRebootAboveS20FallbackDownloadUrl =
+    "https://nightly.link/Milxnor/Project-Reboot-3.0/workflows/msbuild/master/RebootS20.zip";
+
 const String kStopBuildDownloadSignal = "kill";
 
 final int _ariaPort = 6800;

@@ -21,7 +21,7 @@ dependencies:
     path: ./../common
 
   # Windows UI 3
-  fluent_ui: ^4.9.1
+  fluent_ui: 4.9.1
   flutter_acrylic: ^1.1.4
   fluentui_system_icons: ^1.1.258
   system_theme: ^3.1.1
