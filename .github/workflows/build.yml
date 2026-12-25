@@ -13,7 +13,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: 3.24.5
+          flutter-version: 3.29.3
       - run: flutter pub get
       - run: flutter gen-l10n --no-synthetic-package
       - run: flutter build windows --release
