@@ -15,7 +15,12 @@ jobs:
           channel: stable
           flutter-version: 3.29.3
       - run: flutter pub get
-      - run: flutter gen-l10n --no-synthetic-package
+      - name: Generate translations
+        shell: pwsh
+        run: |
+          Add-Content l10n.yaml "`nsynthetic-package: false"
+          flutter gen-l10n
+          if (-not (Test-Path lib/l10n/reboot_localizations.dart)) { throw "Translations were not generated" }
       - run: flutter build windows --release
       - run: Copy-Item -Recurse dependencies/dlls build/windows/x64/runner/Release/dlls
         shell: pwsh
